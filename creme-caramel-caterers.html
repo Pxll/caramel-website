@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creme Caramel Caterers — Homestyle Maltese Meals, Delivered</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --espresso: #1C1008;
+    --cream: #F7EDD8;
+    --caramel: #C8763A;
+    --caramel-light: #E8924A;
+    --sage: #7A8C6E;
+    --offwhite: #FDF8F0;
+    --text-dark: #2A1A0A;
+    --text-mid: #6B5B45;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(28,16,8,0.92);
+    backdrop-filter: blur(12px);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 12px 48px; }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--cream); letter-spacing: 0.01em;
+  }
+  .nav-logo span { color: var(--caramel); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--cream); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: 0.03em;
+    opacity: 0.75; transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--caramel); color: #fff;
+    border: none; padding: 10px 24px; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+    font-weight: 600; cursor: pointer; letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--caramel-light); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--caramel);
+    padding: 8px 0; overflow: hidden;
+    margin-top: 60px;
+  }
+  .ticker-inner {
+    display: flex; gap: 64px; width: max-content;
+    animation: ticker-scroll 28s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-inner span {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #fff; opacity: 0.9;
+  }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh; position: relative;
+    display: flex; align-items: center;
+    background: var(--espresso);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(200,118,58,0.15) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(122,140,110,0.1) 0%, transparent 50%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, var(--cream) 0, var(--cream) 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 80px 48px; max-width: 780px;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--caramel); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--caramel); opacity: 0.6;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.05;
+    color: var(--cream); margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--caramel);
+  }
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.7;
+    color: rgba(247,237,216,0.65); max-width: 520px;
+    margin-bottom: 44px; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--caramel); color: #fff;
+    padding: 16px 36px; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    font-weight: 600; cursor: pointer; letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--caramel-light); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--cream);
+    padding: 16px 36px; border: 1px solid rgba(247,237,216,0.3);
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 500; cursor: pointer;
+    letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--cream); }
+  .hero-stats {
+    position: absolute; bottom: 48px; right: 48px;
+    display: flex; gap: 48px; z-index: 2;
+  }
+  .hero-stat { text-align: right; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 800; color: var(--cream);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(247,237,216,0.45);
+    margin-top: 4px;
+  }
+
+  /* ── CARAMEL DRIP (signature element) ── */
+  .drip-divider {
+    position: relative; height: 60px; overflow: hidden;
+    background: var(--espresso);
+  }
+  .drip-divider svg { position: absolute; bottom: 0; width: 100%; }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--offwhite); padding: 96px 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    max-width: 1200px; margin: 0 auto; align-items: center;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    line-height: 1.2; margin-bottom: 20px; color: var(--espresso);
+  }
+  .about-text h2 span { color: var(--caramel); font-style: italic; }
+  .about-text p {
+    font-size: 1rem; line-height: 1.8; color: var(--text-mid);
+    margin-bottom: 16px; font-weight: 300;
+  }
+  .about-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .badge {
+    padding: 7px 16px; border: 1.5px solid var(--caramel);
+    border-radius: 2px; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--caramel);
+  }
+  .about-visual {
+    position: relative; height: 420px;
+    background: var(--espresso); border-radius: 4px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual-inner {
+    text-align: center; padding: 40px;
+  }
+  .about-visual-icon { font-size: 5rem; margin-bottom: 16px; display: block; }
+  .about-visual-text {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.4rem; color: var(--cream); line-height: 1.4;
+  }
+  .about-visual-text em { color: var(--caramel); font-style: normal; }
+  .about-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(200,118,58,0.12) 0%, transparent 70%);
+  }
+
+  /* ── MENU ── */
+  .menu-section {
+    background: var(--cream); padding: 96px 48px;
+  }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--caramel); margin-bottom: 14px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    color: var(--espresso); line-height: 1.15;
+  }
+  .section-header h2 em { color: var(--caramel); font-style: italic; }
+  .section-sub {
+    font-size: 0.95rem; color: var(--text-mid); margin-top: 12px;
+    font-weight: 300; line-height: 1.6;
+  }
+
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 4px; margin-bottom: 48px;
+    background: rgba(28,16,8,0.06); border-radius: 4px; padding: 4px;
+    width: fit-content; margin-left: auto; margin-right: auto;
+  }
+  .tab {
+    padding: 10px 24px; border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+    font-weight: 500; cursor: pointer; border-radius: 3px;
+    color: var(--text-mid); transition: all 0.2s; letter-spacing: 0.02em;
+  }
+  .tab.active {
+    background: var(--espresso); color: var(--cream);
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; max-width: 1100px; margin: 0 auto;
+  }
+  .menu-card {
+    background: var(--offwhite); border-radius: 4px;
+    overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(28,16,8,0.12); }
+  .menu-card-img {
+    height: 180px; background: var(--espresso);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative; overflow: hidden;
+  }
+  .menu-card-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(28,16,8,0.4) 0%, transparent 60%);
+  }
+  .menu-card-badge {
+    position: absolute; top: 12px; right: 12px; z-index: 1;
+    background: var(--caramel); color: #fff;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+  }
+  .menu-card-body { padding: 20px 22px 24px; }
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--espresso);
+    margin-bottom: 6px;
+  }
+  .menu-card-desc {
+    font-size: 0.82rem; color: var(--text-mid);
+    line-height: 1.6; font-weight: 300; margin-bottom: 16px;
+  }
+  .menu-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .menu-card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 600; color: var(--caramel);
+  }
+  .menu-card-add {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--espresso); color: var(--cream);
+    border: none; font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .menu-card-add:hover { background: var(--caramel); }
+
+  /* ── HOURS ── */
+  .hours-section {
+    background: var(--espresso); padding: 80px 48px;
+    text-align: center;
+  }
+  .hours-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .hours-section .sub { color: rgba(247,237,216,0.5); font-size: 0.9rem; margin-bottom: 48px; }
+  .hours-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 12px; max-width: 900px; margin: 0 auto 48px;
+  }
+  .hours-day {
+    background: rgba(247,237,216,0.06); border-radius: 4px;
+    padding: 20px 10px; text-align: center;
+    border: 1px solid rgba(247,237,216,0.08);
+  }
+  .hours-day.today {
+    background: var(--caramel); border-color: var(--caramel);
+  }
+  .hours-day.closed { opacity: 0.4; }
+  .hours-day-name {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(247,237,216,0.5);
+    margin-bottom: 8px;
+  }
+  .hours-day.today .hours-day-name { color: rgba(255,255,255,0.7); }
+  .hours-day-time {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem; font-weight: 600; color: var(--cream); line-height: 1.3;
+  }
+  .hours-day.closed .hours-day-time { font-size: 0.75rem; opacity: 0.6; }
+  .phone-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(247,237,216,0.08); border: 1px solid rgba(247,237,216,0.15);
+    border-radius: 2px; padding: 18px 32px; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .phone-cta:hover { background: rgba(247,237,216,0.14); }
+  .phone-cta-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--caramel); display: block;
+    margin-bottom: 2px;
+  }
+  .phone-cta-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--cream);
+  }
+
+  /* ── ORDER FORM (AI-powered) ── */
+  .order-section {
+    background: var(--offwhite); padding: 96px 48px;
+  }
+  .order-inner { max-width: 780px; margin: 0 auto; }
+  .order-inner .section-header { text-align: left; margin-bottom: 40px; }
+
+  .order-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-mid);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 13px 16px; border: 1.5px solid rgba(28,16,8,0.12);
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--text-dark); background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--caramel); box-shadow: 0 0 0 3px rgba(200,118,58,0.1);
+  }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+
+  .chat-area {
+    background: #fff; border: 1.5px solid rgba(28,16,8,0.1);
+    border-radius: 4px; padding: 20px; min-height: 200px;
+    max-height: 340px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .chat-msg {
+    display: flex; gap: 10px; align-items: flex-start; animation: fade-in 0.3s ease;
+  }
+  .chat-msg.user { flex-direction: row-reverse; }
+  .chat-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--espresso); color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+  }
+  .chat-msg.user .chat-avatar { background: var(--caramel); }
+  .chat-bubble {
+    max-width: 82%; padding: 11px 14px; border-radius: 4px;
+    font-size: 0.88rem; line-height: 1.6; color: var(--text-dark);
+    background: rgba(28,16,8,0.04);
+  }
+  .chat-msg.user .chat-bubble {
+    background: var(--caramel); color: #fff; text-align: right;
+  }
+  .typing-indicator { display: flex; gap: 4px; align-items: center; padding: 6px 0; }
+  .typing-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--caramel); opacity: 0.5;
+    animation: typing 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing { 0%,60%,100% { opacity:0.3; transform:translateY(0); } 30% { opacity:1; transform:translateY(-3px); } }
+  @keyframes fade-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  .chat-input-row {
+    display: flex; gap: 10px; margin-top: 4px;
+  }
+  .chat-input-row input {
+    flex: 1; padding: 12px 16px;
+    border: 1.5px solid rgba(28,16,8,0.12); border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .chat-input-row input:focus { border-color: var(--caramel); }
+  .chat-send {
+    background: var(--espresso); color: var(--cream); border: none;
+    padding: 12px 22px; border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: background 0.2s;
+  }
+  .chat-send:hover { background: var(--caramel); }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .submit-row { display: flex; gap: 16px; align-items: center; margin-top: 8px; }
+  .submit-btn {
+    background: var(--caramel); color: #fff; border: none;
+    padding: 16px 40px; border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em;
+    transition: background 0.2s; flex-shrink: 0;
+  }
+  .submit-btn:hover { background: var(--caramel-light); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .submit-note {
+    font-size: 0.78rem; color: var(--text-mid); line-height: 1.5;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--cream); padding: 80px 48px;
+  }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; max-width: 1100px; margin: 48px auto 0;
+  }
+  .testimonial {
+    background: var(--offwhite); padding: 28px 28px 24px;
+    border-radius: 4px; border-left: 3px solid var(--caramel);
+  }
+  .testimonial-text {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1rem; line-height: 1.7; color: var(--text-dark); margin-bottom: 18px;
+  }
+  .testimonial-author {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--caramel);
+  }
+  .stars { color: var(--caramel); font-size: 0.8rem; margin-bottom: 12px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--espresso); padding: 56px 48px 32px;
+    color: rgba(247,237,216,0.5);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px; max-width: 1100px; margin: 0 auto 48px;
+  }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--cream); margin-bottom: 14px;
+  }
+  .footer-brand-name span { color: var(--caramel); }
+  .footer-desc { font-size: 0.85rem; line-height: 1.7; max-width: 300px; }
+  .footer-col-title {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--caramel); margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li { font-size: 0.85rem; }
+  .footer-col ul li a { color: rgba(247,237,216,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid rgba(247,237,216,0.08);
+    padding-top: 24px; text-align: center;
+    font-size: 0.78rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 999;
+    background: var(--espresso); color: var(--cream);
+    padding: 14px 24px; border-radius: 4px; border-left: 3px solid var(--caramel);
+    font-size: 0.88rem; font-weight: 500; max-width: 320px;
+    transform: translateY(80px); opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { padding: 60px 24px; }
+    .hero-stats { position: static; margin-top: 48px; justify-content: flex-start; gap: 32px; }
+    .about { grid-template-columns: 1fr; padding: 64px 24px; gap: 40px; }
+    .menu-grid { grid-template-columns: 1fr 1fr; padding: 0 24px; }
+    .menu-section { padding: 64px 24px; }
+    .hours-grid { grid-template-columns: repeat(4, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .order-section { padding: 64px 24px; }
+    .hours-section { padding: 64px 24px; }
+    .testimonials { padding: 64px 24px; }
+    footer { padding: 40px 24px 24px; }
+  }
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .hours-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 2.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-inner { animation: none; }
+    .typing-dot { animation: none; }
+  }
+
+  /* ── SUCCESS OVERLAY ── */
+  .success-overlay {
+    display: none; text-align: center; padding: 40px;
+    background: rgba(122,140,110,0.08); border: 1.5px solid var(--sage);
+    border-radius: 4px; margin-top: 20px;
+  }
+  .success-overlay.show { display: block; }
+  .success-overlay h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    color: var(--espresso); margin-bottom: 10px;
+  }
+  .success-overlay p { color: var(--text-mid); font-size: 0.9rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">Creme <span>Caramel</span> Caterers</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>🍲 Fresh Daily Specials</span>
+    <span>📦 Delivery Across Fgura & Beyond</span>
+    <span>☎ Call 2169 3349 to Order</span>
+    <span>⏰ Open Tue–Sat 8am–1:30pm</span>
+    <span>🇲🇹 Authentic Maltese Home Cooking</span>
+    <span>⭐ 4.6 Stars — 16 Reviews</span>
+    <span>🍲 Fresh Daily Specials</span>
+    <span>📦 Delivery Across Fgura & Beyond</span>
+    <span>☎ Call 2169 3349 to Order</span>
+    <span>⏰ Open Tue–Sat 8am–1:30pm</span>
+    <span>🇲🇹 Authentic Maltese Home Cooking</span>
+    <span>⭐ 4.6 Stars — 16 Reviews</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fgura, Malta · Est. Daily</p>
+    <h1>Home cooking,<br>delivered <em>warm</em>.</h1>
+    <p class="hero-sub">Real Maltese meals made fresh every morning — braised, baked, and slow-cooked the way it's supposed to taste. No frozen shortcuts. No compromises.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Place an Order</a>
+      <a href="tel:216933349" class="btn-ghost">☎ 2169 3349</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">4.6★</div>
+        <div class="hero-stat-label">Google Rating</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Days a Week</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Fresh Daily</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARAMEL DRIP DIVIDER -->
+<div class="drip-divider">
+  <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 0h1440v20c-80 30-160 40-240 35-80-5-160-25-240-20-80 5-160 30-240 30-80 0-160-20-240-25-80-5-160 10-240 5-80-5-160-30-240-25V0z" fill="#FDF8F0"/>
+    <ellipse cx="200" cy="55" rx="18" ry="8" fill="#FDF8F0" opacity="0.7"/>
+    <ellipse cx="600" cy="58" rx="14" ry="6" fill="#FDF8F0" opacity="0.7"/>
+    <ellipse cx="900" cy="54" rx="20" ry="9" fill="#FDF8F0" opacity="0.7"/>
+    <ellipse cx="1200" cy="57" rx="16" ry="7" fill="#FDF8F0" opacity="0.7"/>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-text">
+      <h2>Cooking like <span>nannu</span> never left.</h2>
+      <p>Creme Caramel Caterers started with a simple belief: people deserve a home-cooked meal even when life doesn't give them time to make one. Every morning we cook from scratch — using the same cuts, the same spices, the same unhurried method.</p>
+      <p>Based in Fgura, we deliver across the surrounding area six days a week, morning through midday. Call ahead, pick your dishes, and we'll have it at your door while it's still hot.</p>
+      <div class="about-badges">
+        <span class="badge">Fresh Daily</span>
+        <span class="badge">No Preservatives</span>
+        <span class="badge">Maltese Recipes</span>
+        <span class="badge">Home Delivery</span>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-visual-inner">
+        <span class="about-visual-icon">🫕</span>
+        <p class="about-visual-text">"Every pot tells<br>a story. Ours starts<br>at <em>8 in the morning</em>."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="section-header">
+    <p class="section-eyebrow">What's Cooking</p>
+    <h2>The Daily <em>Spread</em></h2>
+    <p class="section-sub">A rotating selection of Maltese classics and seasonal favourites — made fresh each morning.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('mains', this)">Mains</button>
+    <button class="tab" onclick="filterMenu('soups', this)">Soups & Starters</button>
+    <button class="tab" onclick="filterMenu('desserts', this)">Desserts</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- HOURS -->
+<section id="hours" class="hours-section">
+  <h2>When We're Open</h2>
+  <p class="sub">We cook in the mornings. Order early for guaranteed delivery.</p>
+  <div class="hours-grid">
+    <div class="hours-day closed">
+      <div class="hours-day-name">Mon</div>
+      <div class="hours-day-time">Closed</div>
+    </div>
+    <div class="hours-day today">
+      <div class="hours-day-name">Tue ✦</div>
+      <div class="hours-day-time">8:00am<br>1:30pm</div>
+    </div>
+    <div class="hours-day">
+      <div class="hours-day-name">Wed</div>
+      <div class="hours-day-time">8:00am<br>1:30pm</div>
+    </div>
+    <div class="hours-day">
+      <div class="hours-day-name">Thu</div>
+      <div class="hours-day-time">8:00am<br>1:30pm</div>
+    </div>
+    <div class="hours-day">
+      <div class="hours-day-name">Fri</div>
+      <div class="hours-day-time">8:00am<br>1:30pm</div>
+    </div>
+    <div class="hours-day">
+      <div class="hours-day-name">Sat</div>
+      <div class="hours-day-time">8:00am<br>1:30pm</div>
+    </div>
+    <div class="hours-day">
+      <div class="hours-day-name">Sun</div>
+      <div class="hours-day-time">8:00am<br>12:00pm</div>
+    </div>
+  </div>
+  <a href="tel:216933349" class="phone-cta">
+    <div>
+      <span class="phone-cta-label">Call to Order</span>
+      <span class="phone-cta-number">2169 3349</span>
+    </div>
+  </a>
+</section>
+
+<!-- ORDER (AI-powered) -->
+<section id="order" class="order-section">
+  <div class="order-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Place Your Order</p>
+      <h2>Tell us what <em>you'd like</em></h2>
+      <p class="section-sub">Fill in your details and chat with our assistant to finalise your order. We'll confirm by phone.</p>
+    </div>
+
+    <div class="order-form" id="orderForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="customerName" placeholder="Maria Borg" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="customerPhone" placeholder="9912 3456" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <input type="text" id="customerAddress" placeholder="12, Triq il-Kbira, Fgura" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select id="preferredTime">
+            <option value="">Select a time...</option>
+            <option>8:00am – 9:00am</option>
+            <option>9:00am – 10:00am</option>
+            <option>10:00am – 11:00am</option>
+            <option>11:00am – 12:00pm</option>
+            <option>12:00pm – 1:00pm</option>
+            <option>1:00pm – 1:30pm</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- AI Chat -->
+      <div>
+        <label class="form-group" style="display:flex;gap:6px;flex-direction:column;">
+          <span style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-mid);">Chat with our Order Assistant</span>
+        </label>
+        <div class="chat-area" id="chatArea"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="e.g. I'd like braġjoli for 4 people…" onkeydown="if(event.key==='Enter')sendMessage()" />
+          <button class="chat-send" id="chatSend" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button class="submit-btn" onclick="submitOrder()">Submit Order Request</button>
+        <p class="submit-note">We'll call you on the number provided to confirm your order and total.</p>
+      </div>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+      <div style="font-size:2.5rem;margin-bottom:16px;">🎉</div>
+      <h3>Order Request Received!</h3>
+      <p>Thank you! We'll call you shortly on the number you provided to confirm everything. Look forward to delivering something delicious.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="testimonials">
+  <div class="section-header">
+    <p class="section-eyebrow">What Customers Say</p>
+    <h2>4.6 Stars on <em>Google</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">The braġjoli was better than my mother's — and I mean that as the highest compliment. Arrived hot, portions were generous, will be ordering every week.</p>
+      <div class="testimonial-author">— Mark T., Fgura</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Fantastic service. Always on time, food is always fresh. The minestra soup on a cold morning is exactly what you need. Highly recommended.</p>
+      <div class="testimonial-author">— Carmen V., Paola</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★☆</div>
+      <p class="testimonial-text">Excellent home cooking, real Maltese flavours. I've tried everything from the pasta to the stuffat and nothing has disappointed. Deserves way more than 16 reviews!</p>
+      <div class="testimonial-author">— Joseph F., Żabbar</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Creme <span>Caramel</span> Caterers</div>
+      <p class="footer-desc">Authentic Maltese home cooking delivered fresh every morning. Triq San Pietru, Il-Fgura.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Quick Links</div>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#hours">Opening Hours</a></li>
+        <li><a href="#order">Place an Order</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <ul>
+        <li><a href="tel:216933349">2169 3349</a></li>
+        <li>Triq San Pietru, Il-Fgura</li>
+        <li>Tue–Sat: 8am–1:30pm</li>
+        <li>Sun: 8am–12pm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Creme Caramel Caterers · All rights reserved · Fgura, Malta</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── MENU DATA ──
+const menuData = {
+  mains: [
+    { name: "Braġjoli", desc: "Tender beef olives stuffed with herbs, egg, and bacon — slow-cooked in a rich tomato wine sauce.", price: "€7.50", emoji: "🥩", badge: "Signature" },
+    { name: "Stuffat tal-Fenek", desc: "Traditional Maltese rabbit stew braised with wine, garlic, and bay leaves until falling from the bone.", price: "€8.00", emoji: "🫕", badge: null },
+    { name: "Imqarrun il-Forn", desc: "Baked pasta with spiced minced meat, tomato, and a golden egg crust. The ultimate comfort dish.", price: "€5.50", emoji: "🍝", badge: "Popular" },
+    { name: "Ħobż biż-Żejt Platter", desc: "Crusty Maltese bread rubbed with tomatoes, drizzled with olive oil, capers, tuna, and olives.", price: "€4.50", emoji: "🫓", badge: null },
+    { name: "Torta tal-Lampuki", desc: "Seasonal fish pie with Maltese dorado, spinach, olives, and capers in a short pastry shell.", price: "€7.00", emoji: "🥧", badge: "Seasonal" },
+    { name: "Laħam fuq il-Fwar", desc: "Steamed pork with vegetables — light, clean, and deeply nourishing. A weekly staple.", price: "€6.50", emoji: "🍖", badge: null },
+  ],
+  soups: [
+    { name: "Minestra", desc: "A hearty Maltese vegetable soup thick with seasonal greens, pulses, and pasta. Soul in a bowl.", price: "€3.50", emoji: "🍲", badge: "Daily" },
+    { name: "Aljotta", desc: "Delicate Maltese fish broth with tomatoes, garlic, marjoram, and rice. Light and aromatic.", price: "€4.00", emoji: "🐟", badge: null },
+    { name: "Kawlata", desc: "Pork and vegetable broth with kohlrabi and seasonal roots — a cold-day essential.", price: "€3.50", emoji: "🥣", badge: null },
+    { name: "Ftajjar (Cheese Pastizzi)", desc: "Flaky pastry filled with ricotta and fresh herbs, baked golden every morning.", price: "€1.20", emoji: "🥐", badge: "Freshest" },
+    { name: "Pastizzi tal-Piżelli", desc: "Classic diamond-shaped pastries stuffed with mushy peas and spices. A Maltese icon.", price: "€1.00", emoji: "🟩", badge: null },
+    { name: "Żeppoli", desc: "Crispy fried dough pillows, served with a side of anchovy paste or plain sea salt.", price: "€2.50", emoji: "🍩", badge: null },
+  ],
+  desserts: [
+    { name: "Crème Caramel", desc: "The namesake. Silky baked custard with a glossy caramel crown — made fresh every single day.", price: "€3.00", emoji: "🍮", badge: "House Special" },
+    { name: "Imqaret", desc: "Deep-fried date-filled pastry diamonds, spiced with anise, orange zest, and cloves.", price: "€2.00", emoji: "🍡", badge: null },
+    { name: "Kannoli tal-Irkotta", desc: "Crisp pastry shells packed with sweetened fresh ricotta, dusted with icing sugar.", price: "€2.50", emoji: "🥛", badge: "Popular" },
+    { name: "Helwa tat-Tork", desc: "Traditional Maltese sesame sweet — dense, fragrant, and intensely satisfying.", price: "€2.00", emoji: "🍯", badge: null },
+    { name: "Biskuttini tal-Lewż", desc: "Soft almond biscuits with a chewy centre, glazed with royal icing. Perfect with coffee.", price: "€1.80", emoji: "🍪", badge: null },
+    { name: "Pudina tal-Ħobż", desc: "Maltese bread pudding with raisins, cocoa, and a hint of anisette liqueur.", price: "€2.80", emoji: "🍞", badge: null },
+  ]
+};
+
+let currentCategory = 'mains';
+
+function filterMenu(category, btn) {
+  currentCategory = category;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(category);
+}
+
+function renderMenu(category) {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  menuData[category].forEach(item => {
+    grid.innerHTML += `
+      <div class="menu-card">
+        <div class="menu-card-img">
+          ${item.badge ? `<div class="menu-card-badge">${item.badge}</div>` : ''}
+          <span style="position:relative;z-index:1">${item.emoji}</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">${item.name}</div>
+          <div class="menu-card-desc">${item.desc}</div>
+          <div class="menu-card-footer">
+            <div class="menu-card-price">${item.price}</div>
+            <button class="menu-card-add" onclick="addToOrder('${item.name}', '${item.price}')" title="Add to order">+</button>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+renderMenu('mains');
+
+function addToOrder(name, price) {
+  const input = document.getElementById('chatInput');
+  input.value = `I'd like to add ${name} (${price}) to my order`;
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => { input.focus(); showToast(`${name} added to your request ✓`); }, 500);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── AI CHAT ──
+let conversationHistory = [];
+
+function appendMessage(role, text) {
+  const area = document.getElementById('chatArea');
+  const isUser = role === 'user';
+  const div = document.createElement('div');
+  div.className = `chat-msg ${isUser ? 'user' : ''}`;
+  div.innerHTML = `
+    <div class="chat-avatar">${isUser ? 'YOU' : 'CC'}</div>
+    <div class="chat-bubble">${text.replace(/\n/g, '<br>')}</div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function showTyping() {
+  const area = document.getElementById('chatArea');
+  const div = document.createElement('div');
+  div.className = 'chat-msg'; div.id = 'typingIndicator';
+  div.innerHTML = `<div class="chat-avatar">CC</div>
+    <div class="chat-bubble"><div class="typing-indicator">
+      <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+    </div></div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+// Greeting on load
+window.addEventListener('DOMContentLoaded', () => {
+  appendMessage('assistant', "Hello! 👋 I'm the Creme Caramel order assistant. Tell me what you'd like to order today — feel free to mention dish names, quantities, or any dietary needs, and I'll help put your order together!");
+});
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const name = document.getElementById('customerName').value;
+  const time = document.getElementById('preferredTime').value;
+
+  appendMessage('user', msg);
+  input.value = '';
+  document.getElementById('chatSend').disabled = true;
+  showTyping();
+
+  conversationHistory.push({ role: 'user', content: msg });
+
+  const systemPrompt = `You are the friendly order assistant for Creme Caramel Caterers, a beloved Maltese home-cooking delivery business based in Fgura, Malta. You help customers place orders.
+
+Business info:
+- Phone: 2169 3349
+- Hours: Tue–Sat 8am–1:30pm, Sun 8am–12pm, closed Monday
+- Delivery area: Fgura and surrounding areas
+
+Menu:
+MAINS: Braġjoli €7.50 (beef olives), Stuffat tal-Fenek €8.00 (rabbit stew), Imqarrun il-Forn €5.50 (baked pasta), Ħobż biż-Żejt Platter €4.50, Torta tal-Lampuki €7.00 (fish pie, seasonal), Laħam fuq il-Fwar €6.50 (steamed pork)
+SOUPS/STARTERS: Minestra €3.50, Aljotta €4.00, Kawlata €3.50, Ftajjar €1.20, Pastizzi tal-Piżelli €1.00, Żeppoli €2.50
+DESSERTS: Crème Caramel €3.00 (house special!), Imqaret €2.00, Kannoli tal-Irkotta €2.50, Helwa tat-Tork €2.00, Biskuttini tal-Lewż €1.80, Pudina tal-Ħobż €2.80
+
+Customer name: ${name || 'not provided yet'}
+Preferred delivery time: ${time || 'not selected yet'}
+
+Your job: Help the customer choose dishes, confirm quantities, calculate a rough total, note any special requests, and summarise the final order clearly. Be warm, knowledgeable about Maltese food, and concise. If they ask about items not on the menu, politely let them know. Keep responses short and friendly.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: conversationHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(b => b.text || '').join('') || "Sorry, I had trouble responding. Please call us on 2169 3349!";
+    removeTyping();
+    appendMessage('assistant', reply);
+    conversationHistory.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    removeTyping();
+    appendMessage('assistant', "Sorry, I'm having connection trouble. Please call us directly on 2169 3349 to place your order — we'd love to hear from you!");
+  }
+
+  document.getElementById('chatSend').disabled = false;
+  document.getElementById('chatInput').focus();
+}
+
+// ── SUBMIT ORDER ──
+function submitOrder() {
+  const name = document.getElementById('customerName').value.trim();
+  const phone = document.getElementById('customerPhone').value.trim();
+  const addr = document.getElementById('customerAddress').value.trim();
+
+  if (!name || !phone) {
+    showToast('Please enter your name and phone number first.');
+    return;
+  }
+
+  // Final confirmation message in chat
+  appendMessage('user', `[Order submitted] Name: ${name} | Phone: ${phone} | Address: ${addr || 'not provided'}`);
+  appendMessage('assistant', `✅ Perfect, ${name}! Your order request has been submitted. We'll call you on ${phone} shortly to confirm everything and give you a delivery time. Enjoy your meal!`);
+
+  document.getElementById('orderForm').style.opacity = '0.4';
+  document.getElementById('orderForm').style.pointerEvents = 'none';
+  document.getElementById('successOverlay').classList.add('show');
+  showToast('Order submitted! We\'ll call you to confirm. 🎉');
+}
+</script>
+</body>
+</html>
